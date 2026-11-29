@@ -34,16 +34,16 @@ public class AuthController {
     private final String cookieSameSite;
 
     public AuthController(
-        AuthService authService,
-        SignedCsrfTokenService csrfTokenService,
-        @Value("${markethub.security.refresh-cookie-secure}") boolean secureCookies,
-        @Value("${markethub.security.cookie-same-site:Strict}") String cookieSameSite) {
+            AuthService authService,
+            SignedCsrfTokenService csrfTokenService,
+            @Value("${markethub.security.refresh-cookie-secure}") boolean secureCookies,
+            @Value("${markethub.security.cookie-same-site:Strict}") String cookieSameSite) {
 
-    this.authService = authService;
-    this.csrfTokenService = csrfTokenService;
-    this.secureCookies = secureCookies;
-    this.cookieSameSite = cookieSameSite;
-}
+        this.authService = authService;
+        this.csrfTokenService = csrfTokenService;
+        this.secureCookies = secureCookies;
+        this.cookieSameSite = cookieSameSite;
+    }
 
     @PostMapping("/register")
     public ResponseEntity<Void> register(@Valid @RequestBody RegisterRequest request) {
@@ -80,6 +80,15 @@ public class AuthController {
         return sessionResponse(authService.login(request), HttpStatus.OK);
     }
 
+    @PostMapping("/google")
+    public ResponseEntity<AuthResponse> googleLogin(
+            @Valid @RequestBody GoogleLoginRequest request) {
+
+        return sessionResponse(
+                authService.googleLogin(request.idToken()),
+                HttpStatus.OK);
+    }
+
     @PostMapping("/refresh")
     public ResponseEntity<AuthResponse> refresh(
             @CookieValue(value = REFRESH_COOKIE, required = false) String refreshToken,
@@ -94,7 +103,8 @@ public class AuthController {
             @CookieValue(value = REFRESH_COOKIE, required = false) String refreshToken,
             @CookieValue(value = CSRF_COOKIE, required = false) String csrfCookie,
             @RequestHeader(value = "X-XSRF-TOKEN", required = false) String csrfHeader) {
-        if (refreshToken != null) validateCsrf(csrfCookie, csrfHeader);
+        if (refreshToken != null)
+            validateCsrf(csrfCookie, csrfHeader);
         authService.logout(refreshToken);
         HttpHeaders headers = new HttpHeaders();
         headers.add(HttpHeaders.SET_COOKIE, clearCookie(REFRESH_COOKIE, true).toString());
@@ -113,7 +123,8 @@ public class AuthController {
 
     private void validateCsrf(String cookie, String header) {
         if (cookie == null || header == null
-                || !MessageDigest.isEqual(cookie.getBytes(StandardCharsets.UTF_8), header.getBytes(StandardCharsets.UTF_8))
+                || !MessageDigest.isEqual(cookie.getBytes(StandardCharsets.UTF_8),
+                        header.getBytes(StandardCharsets.UTF_8))
                 || !csrfTokenService.isValid(cookie)) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "CSRF token is missing or invalid");
         }

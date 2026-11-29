@@ -475,3 +475,41 @@
         font-size: 36px;
     }
 }
+
+
+
+/* Google Sign-In */
+
+.mh-google-login {
+    margin-top: 24px;
+    text-align: center;
+}
+
+.mh-google-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    color: #777;
+    font-size: 12px;
+}
+
+.mh-google-divider::before,
+.mh-google-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #ddd;
+}
+
+.mh-google-button {
+    display: flex;
+    justify-content: center;
+    min-height: 40px;
+}
+
+.mh-google-loading {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #555;
+}

@@ -28,9 +28,9 @@ public class UserEntity {
     @Column(nullable = false, unique = true, length = 254)
     private String email;
 
-    @Column(name = "password_hash", nullable = false, length = 255)
+    @Column(name = "password_hash", length = 255)
     private String passwordHash;
-
+    
     @Column(name = "display_name", nullable = false, length = 120)
     private String displayName;
 
@@ -69,14 +69,43 @@ public class UserEntity {
         updatedAt = Instant.now();
     }
 
-    public Long getId() { return id; }
-    public String getEmail() { return email; }
-    public String getPasswordHash() { return passwordHash; }
-    public String getDisplayName() { return displayName; }
-    public Instant getCreatedAt() { return createdAt; }
-    public UserStatus getStatus() { return status; }
-    public Set<UserRoleEntity> getUserRoles() { return userRoles; }
-    public void setStatus(UserStatus status) { this.status = status; }
-    public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
-    public void setDisplayName(String displayName) { this.displayName = displayName; }
+    public Long getId() {
+        return id;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getPasswordHash() {
+        return passwordHash;
+    }
+
+    public String getDisplayName() {
+        return displayName;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
+
+    public UserStatus getStatus() {
+        return status;
+    }
+
+    public Set<UserRoleEntity> getUserRoles() {
+        return userRoles;
+    }
+
+    public void setStatus(UserStatus status) {
+        this.status = status;
+    }
+
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
+    }
+
+    public void setDisplayName(String displayName) {
+        this.displayName = displayName;
+    }
 }
