@@ -1,56 +1,168 @@
-# MarketHub - Multi-Vendor E-Commerce Marketplace
+# MarketHub – Multi-Vendor E-Commerce Marketplace
 
-MarketHub is a portfolio project for a multi-vendor marketplace. Customers will discover and buy products from multiple sellers; sellers will manage their own stores and fulfillment; administrators will oversee seller approval and marketplace operations.
+MarketHub is a full-stack multi-vendor e-commerce marketplace where customers can discover and purchase products from multiple sellers. Sellers can manage their stores, products, inventory, and fulfillment, while administrators oversee seller approvals, product moderation, refunds, and marketplace operations.
 
-Project repository: [balajigundabattini/-MarketHub-Multi-Vendor-E-Commerce-Marketplace](https://github.com/balajigundabattini/-MarketHub-Multi-Vendor-E-Commerce-Marketplace)
+The project is built using a **modular monolith architecture**, with a React frontend, Java 21 / Spring Boot REST backend, and MySQL database.
 
-The project is built in phases as a modular monolith: a React frontend, a Java 21 / Spring Boot REST backend, and MySQL. Customer identity/profile/address, seller onboarding, catalog discovery, seller product/inventory, moderation, cart, wishlist, checkout, coupons, customer orders, Razorpay payment verification, fulfillment, online refunds, seller reports, reviews, notifications, settlements, and core admin workflows are implemented. COD refund/reconciliation workflows and secure product image uploads remain future work.
+**Repository:** [MarketHub – GitHub](https://github.com/balajigundabattini/-MarketHub-Multi-Vendor-E-Commerce-Marketplace)
 
-## Current status
+## 🚀 Technology Stack
 
-- Project identity and initial requirements/scope are established.
-- Frontend scaffold: React, Vite, JavaScript, React Router, Redux Toolkit, Axios, and Bootstrap.
-- Backend scaffold: Java 21, Spring Boot 4.1.2, Maven Wrapper, Actuator, and a health endpoint.
-- Flyway migrations define identity, customer, seller, catalog, shopping, checkout, coupon, order, payment, shipment, refund, review, notification, settlement, and audit tables.
-- Authentication API: customer registration with email verification, login, refresh rotation, logout, password recovery, JWT resource-server validation, and frontend session restoration.
-- Customer profile and address API: authenticated profile updates and owner-scoped delivery address management with default selection and soft deletion.
-- Seller application review, store profiles, seller product and inventory APIs, public catalog discovery, and admin category/product moderation.
-- Persistent customer cart and wishlist APIs with current price/stock checks.
-- Online item-level refunds and admin review/settlement controls are implemented. COD refunds and collection reconciliation are not implemented.
+**Frontend**
+- React.js
+- Vite
+- JavaScript
+- React Router
+- Redux Toolkit
+- Axios
+- Bootstrap
 
-See [Phase 1 requirements and scope](docs/phase-1-requirements-and-scope.md) for roles, business rules, MVP boundaries, and implementation dependencies.
+**Backend**
+- Java 21
+- Spring Boot 4.1.2
+- Spring MVC
+- Spring Security
+- Spring Data JPA
+- Hibernate
+- Maven
 
-Authentication design, endpoints, security choices, and completion status are documented in [Phase 4 authentication](docs/phase-4-authentication.md).
-Customer profile and address behavior is documented in [Phase 5 customer profile and addresses](docs/phase-5-customer-profile-and-addresses.md).
-See the [frontend delivery roadmap](docs/frontend-roadmap.md) for the requested customer, seller, and admin screens and their backend dependencies.
-Seller onboarding and role grants are documented in [Phase 6](docs/phase-6-seller-management.md). Catalog, seller product/inventory, and moderation APIs are documented in [Phase 7](docs/phase-7-catalog-and-products.md).
-Cart and wishlist behavior is documented in [Phase 8](docs/phase-8-cart-and-wishlist.md).
-Checkout and customer orders are documented in [Phase 9](docs/phase-9-checkout-and-orders.md); provider payments and seller fulfillment are documented in [Phase 10](docs/phase-10-payments-and-fulfillment.md).
-Refunds, admin queues, and seller/platform reports are documented in [Phase 11](docs/phase-11-admin-refunds-and-reports.md).
+**Database & Migration**
+- MySQL
+- Flyway
 
-Architecture and data model decisions are tracked in [Phase 2 architecture](docs/phase-2-architecture.md) and [Phase 3 database design](docs/phase-3-database-design.md).
+**Authentication & Payments**
+- JWT Authentication
+- Email Verification
+- Google Login
+- Razorpay Test Mode
 
-## Backend
+**Tools & Deployment**
+- Git & GitHub
+- Postman
+- Docker
+- Vercel
+- Render
+- Railway
 
-Java 21 is required. Maven is bootstrapped by the wrapper; Maven itself does not need to be installed globally. See [backend setup](backend/README.md) for MySQL environment variables and commands.
+## ✨ Implemented Features
+
+### Customer Management
+- Customer registration with email verification.
+- Login, logout, and password recovery.
+- JWT-based authentication and refresh token rotation.
+- Customer profile management.
+- Delivery address management with default address selection.
+- Persistent shopping cart and wishlist.
+
+### Seller Management
+- Seller application and approval workflow.
+- Seller store profiles.
+- Seller product management.
+- Inventory management.
+- Seller order fulfillment.
+
+### Product & Catalog Management
+- Public product catalog discovery.
+- Product and category management.
+- Product moderation by administrators.
+- Inventory and stock management.
+
+### Shopping & Order Management
+- Cart management with price and stock validation.
+- Checkout and customer order management.
+- Coupon functionality.
+- Order fulfillment and shipment management.
+
+### Payment & Refund Management
+- Razorpay payment verification.
+- Online item-level refund workflows.
+- Administrative refund review.
+- Settlement management.
+
+### Administration
+- Seller application review.
+- Product moderation.
+- Refund management.
+- Seller and platform reports.
+- Core marketplace administration workflows.
+
+## 🏗️ Architecture
+
+MarketHub follows a modular monolith architecture.
+
+```text
+MarketHub
+│
+├── frontend/
+│   ├── React.js
+│   ├── React Router
+│   ├── Redux Toolkit
+│   └── Axios
+│
+├── backend/
+│   ├── Java 21
+│   ├── Spring Boot
+│   ├── Spring Security
+│   ├── Hibernate / JPA
+│   └── REST APIs
+│
+├── database/
+│   └── MySQL
+│
+└── docs/
+    ├── Requirements
+    ├── Architecture
+    ├── Database Design
+    └── Implementation Phases
+```
+
+## ⚙️ Getting Started
+
+### Prerequisites
+
+- Java 21
+- Node.js and npm
+- MySQL
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/balajigundabattini/-MarketHub-Multi-Vendor-E-Commerce-Marketplace.git
+
+cd -MarketHub-Multi-Vendor-E-Commerce-Marketplace
+```
+
+### 2. Run the Backend
+
+Navigate to the backend directory:
+
+```bash
+cd backend
+```
+
+Configure the required MySQL database and environment variables as described in [Backend Setup](backend/README.md).
+
+Run backend tests:
 
 ```powershell
-cd backend
 ./mvnw.cmd test
 ```
 
-The frontend has build, lint, and Vitest test scripts. Current tests cover protected-route behavior and cart interactions.
+Start the Spring Boot application using the instructions in the backend README.
 
-## Run the frontend
+### 3. Run the Frontend
 
-Requirements: Node.js and npm.
+From the frontend project root:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Other available commands:
+Configure `VITE_API_BASE_URL` to point to the backend API before using authentication and other API-dependent features.
+
+### Frontend Commands
 
 ```bash
 npm run build
@@ -59,22 +171,38 @@ npm test
 npm run preview
 ```
 
-The login and registration pages call the MarketHub authentication API. Configure the backend and `VITE_API_BASE_URL` before using them.
+## 📚 Project Documentation
 
-## Planned technology
+The project is developed in phases, with requirements, architecture, database design, and implementation decisions documented separately.
 
-- **Frontend:** React, JavaScript, React Router, Redux Toolkit, Axios, Bootstrap
-- **Backend:** Java 21, Spring Boot, Spring MVC, Spring Security, Spring Data JPA, Hibernate
-- **Database:** MySQL
-- **Payments:** Razorpay test mode
-- **Deployment:** Docker support is provided for the backend; production secrets and database settings must be supplied through environment variables.
+| Documentation | Description |
+|---|---|
+| [Phase 1 – Requirements & Scope](docs/phase-1-requirements-and-scope.md) | Roles, business rules, and MVP boundaries |
+| [Phase 2 – Architecture](docs/phase-2-architecture.md) | Architecture and design decisions |
+| [Phase 3 – Database Design](docs/phase-3-database-design.md) | Database structure and relationships |
+| [Phase 4 – Authentication](docs/phase-4-authentication.md) | Authentication, JWT, and security |
+| [Phase 5 – Customer Profile & Addresses](docs/phase-5-customer-profile-and-addresses.md) | Customer profile and address management |
+| [Phase 6 – Seller Management](docs/phase-6-seller-management.md) | Seller onboarding and role management |
+| [Phase 7 – Catalog & Products](docs/phase-7-catalog-and-products.md) | Product, inventory, and moderation APIs |
+| [Phase 8 – Cart & Wishlist](docs/phase-8-cart-and-wishlist.md) | Shopping cart and wishlist |
+| [Phase 9 – Checkout & Orders](docs/phase-9-checkout-and-orders.md) | Checkout and customer orders |
+| [Phase 10 – Payments & Fulfillment](docs/phase-10-payments-and-fulfillment.md) | Payment verification and seller fulfillment |
+| [Phase 11 – Admin, Refunds & Reports](docs/phase-11-admin-refunds-and-reports.md) | Refunds, administration, and reports |
+| [Frontend Roadmap](docs/frontend-roadmap.md) | Customer, seller, and admin frontend screens |
 
-## Planned project areas
+## 🔄 Future Enhancements
 
-```text
-frontend (this repository)   React customer, seller, and admin applications
-backend                      Spring Boot modular monolith
-docs                         Requirements, architecture, API, and decision records
-```
+- COD refund and collection reconciliation workflows.
+- Secure product image upload functionality.
+- Further improvements to marketplace operations and user experience.
 
-The implementation roadmap is phase-based. Each module will be designed and reviewed before dependent workflows are added.
+## 👨‍💻 Developer
+
+**Balaji Gundabattini**
+
+- GitHub: [balaji742](https://github.com/balaji742)
+- LinkedIn: [Balaji Gundabatti](https://linkedin.com/in/balaji-gundabatti)
+
+---
+
+⭐ If you find this project interesting, feel free to explore the repository!
