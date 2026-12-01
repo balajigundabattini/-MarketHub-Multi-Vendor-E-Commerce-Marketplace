@@ -28,6 +28,10 @@ public class GoogleTokenVerifier {
 
                 this.clientId = clientId;
 
+                System.out.println(
+                                "Google Client ID configured: "
+                                                + (clientId != null && !clientId.isBlank()));
+
                 NimbusJwtDecoder decoder = NimbusJwtDecoder
                                 .withJwkSetUri(GOOGLE_JWK_SET_URI)
                                 .build();
